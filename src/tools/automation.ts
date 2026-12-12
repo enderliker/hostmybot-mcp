@@ -85,7 +85,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         page: z.number().int().min(1).optional().describe("Pagination page (default 1)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, page }) => {
       const res = await client.request<{
@@ -112,7 +117,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         ignored: z.string().optional().describe("Newline-separated files/patterns to ignore"),
         is_locked: z.boolean().optional().describe("Lock backup to prevent accidental deletion"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, name, ignored, is_locked }) => {
       const res = await client.request<{ attributes: BackupAttributes }>(
@@ -132,7 +142,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         backup_uuid: z.string().min(1).describe("Backup UUID"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, backup_uuid }) => {
       const res = await client.request<{ attributes: { url: string } }>(
@@ -160,7 +175,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
           .optional()
           .describe("Required to be true when truncate=true to confirm wiping existing files"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, backup_uuid, truncate = false, confirm }) => {
       if (truncate && confirm !== true) {
@@ -185,7 +205,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         backup_uuid: z.string().min(1).describe("Backup UUID to delete"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, backup_uuid }) => {
       await client.request(
@@ -203,7 +228,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<{ data: Array<{ attributes: ScheduleAttributes }> }>(
@@ -232,7 +262,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
           .optional()
           .describe("Run only when server is online (default true)"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({
       server_id,
@@ -279,7 +314,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         time_offset: z.number().int().min(0).max(900).optional().describe("Delay in seconds (default 0)"),
         continue_on_failure: z.boolean().optional().describe("Continue next tasks if this fails (default false)"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({
       server_id,
@@ -306,7 +346,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         schedule_id: z.number().int().min(1).describe("Numeric schedule ID"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, schedule_id }) => {
       await client.request(
@@ -325,7 +370,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         schedule_id: z.number().int().min(1).describe("Numeric schedule ID"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, schedule_id }) => {
       await client.request(
@@ -344,7 +394,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         backup_uuid: z.string().min(1).describe("Backup UUID"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, backup_uuid }) => {
       const res = await client.request<{ attributes: BackupAttributes }>(
@@ -363,7 +418,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         backup_uuid: z.string().min(1).describe("Backup UUID"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, backup_uuid }) => {
       const res = await client.request<{ attributes: BackupAttributes }>(
@@ -382,7 +442,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         server_id: z.string().min(1).describe("Short server identifier"),
         schedule_id: z.number().int().min(1).describe("Numeric schedule ID"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, schedule_id }) => {
       const res = await client.request<{ attributes: ScheduleAttributes }>(
@@ -413,7 +478,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
           .optional()
           .describe("Run only when server is online (preserves current if omitted)"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({
       server_id,
@@ -480,7 +550,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
           .optional()
           .describe("Continue next tasks if this fails (preserves current if omitted)"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({
       server_id,
@@ -530,7 +605,12 @@ export function registerAutomationTools(server: McpServer, client: PterodactylCl
         schedule_id: z.number().int().min(1).describe("Numeric schedule ID"),
         task_id: z.number().int().min(1).describe("Numeric task ID"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, schedule_id, task_id }) => {
       await client.request(

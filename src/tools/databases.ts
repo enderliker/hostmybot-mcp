@@ -40,7 +40,12 @@ export function registerDatabaseTools(server: McpServer, client: PterodactylClie
           .optional()
           .describe("Include database passwords in response (default false)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, include_password = false }) => {
       const res = await client.request<{ data: Array<{ attributes: DatabaseAttributes }> }>(
@@ -66,7 +71,12 @@ export function registerDatabaseTools(server: McpServer, client: PterodactylClie
           .optional()
           .describe("Allowed remote connection host wildcard (default '%')"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, database, remote = "%" }) => {
       const res = await client.request<{ attributes: DatabaseAttributes }>(
@@ -86,7 +96,12 @@ export function registerDatabaseTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         database_id: z.string().min(1).describe("Database ID"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, database_id }) => {
       const res = await client.request<{ attributes: DatabaseAttributes }>(
@@ -105,7 +120,12 @@ export function registerDatabaseTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         database_id: z.string().min(1).describe("Database ID"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, database_id }) => {
       await client.request(

@@ -31,6 +31,9 @@ jobs:
           npm audit --omit=dev --audit-level=high
           npm run build
 
+      - name: CLI smoke check
+        run: node dist/index.js --help
+
       - name: Pack npm tarball
         run: npm pack
 

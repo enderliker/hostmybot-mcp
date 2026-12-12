@@ -40,7 +40,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<StartupResponse>(
@@ -71,7 +76,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         key: z.string().min(1).describe("Environment variable key (e.g. 'MAIN_FILE')"),
         value: z.string().describe("New value for the variable"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, key, value }) => {
       const res = await client.request<{ attributes: StartupVariableAttributes }>(
@@ -98,7 +108,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         name: z.string().min(1).describe("New server name"),
         description: z.string().optional().describe("Optional new server description"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, name, description }) => {
       await client.request(
@@ -118,7 +133,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         docker_image: z.string().min(1).describe("Docker image string"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, docker_image }) => {
       await client.request(
@@ -139,7 +159,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         confirm: z.literal(true).describe("Must be true to confirm reinstalling the server"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       await client.request(
@@ -157,7 +182,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<{ data: Array<{ attributes: AllocationAttributes }> }>(
@@ -184,7 +214,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<{ attributes: AllocationAttributes }>(
@@ -204,7 +239,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         allocation_id: z.number().int().min(1).describe("Numeric allocation ID"),
         notes: z.string().describe("New notes text (pass empty string to clear)"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, allocation_id, notes }) => {
       const res = await client.request<{ attributes: AllocationAttributes }>(
@@ -224,7 +264,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         allocation_id: z.number().int().min(1).describe("Numeric allocation ID"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, allocation_id }) => {
       const res = await client.request<{ attributes: AllocationAttributes }>(
@@ -243,7 +288,12 @@ export function registerSettingsTools(server: McpServer, client: PterodactylClie
         server_id: z.string().min(1).describe("Short server identifier"),
         allocation_id: z.number().int().min(1).describe("Numeric allocation ID"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, allocation_id }) => {
       await client.request(

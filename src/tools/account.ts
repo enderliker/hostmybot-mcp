@@ -66,7 +66,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
     {
       description: "Get the authenticated HostMyBot/Pterodactyl account details.",
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async () => {
       const res = await client.request<{ attributes: AccountAttributes }>(
@@ -84,7 +89,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<{ data: Array<{ attributes: SubuserAttributes }> }>(
@@ -109,7 +119,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
           .min(1)
           .describe("Permission nodes, e.g. ['control.console', 'file.read']"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, email, permissions }) => {
       const res = await client.request<{ attributes: SubuserAttributes }>(
@@ -134,7 +149,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
         server_id: z.string().min(1).describe("Short server identifier"),
         user_uuid: z.string().min(1).describe("Subuser UUID"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, user_uuid }) => {
       await client.request(
@@ -153,7 +173,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
         server_id: z.string().min(1).describe("Short server identifier"),
         user_uuid: z.string().min(1).describe("Subuser UUID"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, user_uuid }) => {
       const res = await client.request<{ attributes: SubuserAttributes }>(
@@ -176,7 +201,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
           .min(1)
           .describe("Full list of permission nodes (e.g. ['control.console', 'file.read'])"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, user_uuid, permissions }) => {
       const res = await client.request<{ attributes: SubuserAttributes }>(
@@ -199,7 +229,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
           .optional()
           .describe("Optional category prefix filter (e.g. 'file', 'control', 'backup', 'schedule')"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ category }) => {
       const res = await client.request<PermissionsResponse>("GET", "/api/client/permissions");
@@ -227,7 +262,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
         per_page: z.number().int().min(1).max(100).optional().describe("Entries per page"),
         event: z.string().optional().describe("Optional event filter (e.g. 'auth:success')"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ page, per_page, event }) => {
       const res = await client.request<{
@@ -252,7 +292,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
     {
       description: "List client API keys associated with the authenticated account.",
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async () => {
       const res = await client.request<{ data: Array<{ attributes: ApiKeyAttributes }> }>(
@@ -274,7 +319,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
           .optional()
           .describe("Optional CIDR/IP allowlist (leave empty for any IP)"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ description, allowed_ips = [] }) => {
       const res = await client.request<{
@@ -297,7 +347,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
       inputSchema: {
         identifier: z.string().min(1).describe("API key identifier (e.g. 'ptlc_abc123...')"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ identifier }) => {
       await client.request(
@@ -313,7 +368,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
     {
       description: "List SFTP SSH public keys registered on the account.",
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async () => {
       const res = await client.request<{ data: Array<{ attributes: SshKeyAttributes }> }>(
@@ -332,7 +392,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
         name: z.string().min(1).describe("Human-readable label for the SSH key"),
         public_key: z.string().min(1).describe("OpenSSH public key string"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ name, public_key }) => {
       const res = await client.request<{ attributes: SshKeyAttributes }>(
@@ -351,7 +416,12 @@ export function registerAccountTools(server: McpServer, client: PterodactylClien
       inputSchema: {
         fingerprint: z.string().min(1).describe("SHA256 fingerprint of the SSH key"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ fingerprint }) => {
       await client.request("POST", "/api/client/account/ssh-keys/remove", {

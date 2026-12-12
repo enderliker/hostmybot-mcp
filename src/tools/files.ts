@@ -43,7 +43,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         server_id: z.string().min(1).describe("Short server identifier"),
         directory: z.string().optional().describe("Directory path inside container (default '/')"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, directory = "/" }) => {
       const res = await client.request<FileListResponse>(
@@ -78,7 +83,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
           .optional()
           .describe("Maximum characters to return (default 50000)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, file, max_chars = 50000 }) => {
       const content = await client.request<string>(
@@ -107,7 +117,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         file: z.string().min(1).describe("Target file path inside container (e.g. '/index.js')"),
         content: z.string().describe("Full text content to write to the file"),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, file, content }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/files/write`, {
@@ -136,7 +151,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
           .optional()
           .describe("Optional filename override on the server (defaults to local basename)"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, local_path, directory = "/", remote_filename }) => {
       const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
@@ -189,7 +209,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         server_id: z.string().min(1).describe("Short server identifier"),
         file: z.string().min(1).describe("File path inside container"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, file }) => {
       const res = await client.request<SignedUrlResponse>(
@@ -210,7 +235,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         name: z.string().min(1).describe("Folder name to create"),
         root: z.string().optional().describe("Parent directory path (default '/')"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, name, root = "/" }) => {
       await client.request(
@@ -239,7 +269,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
           .min(1)
           .describe("List of { from, to } paths relative to root"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, root = "/", files }) => {
       await client.request(
@@ -259,7 +294,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         server_id: z.string().min(1).describe("Short server identifier"),
         location: z.string().min(1).describe("File path to copy (e.g. '/config.json')"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, location }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/files/copy`, {
@@ -278,7 +318,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         root: z.string().optional().describe("Base directory path (default '/')"),
         files: z.array(z.string().min(1)).min(1).describe("File or folder names relative to root"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, root = "/", files }) => {
       await client.request(
@@ -299,7 +344,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         root: z.string().optional().describe("Base directory path (default '/')"),
         files: z.array(z.string().min(1)).min(1).describe("Files/folders relative to root"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, root = "/", files }) => {
       const res = await client.request<{ attributes: FileObjectAttributes }>(
@@ -320,7 +370,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
         root: z.string().optional().describe("Directory containing the archive (default '/')"),
         file: z.string().min(1).describe("Archive filename relative to root"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, root = "/", file }) => {
       await client.request(
@@ -351,7 +406,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
           )
           .min(1),
       },
-      annotations: { readOnlyHint: false, idempotentHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, root = "/", files }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/files/chmod`, {
@@ -385,7 +445,12 @@ export function registerFileTools(server: McpServer, client: PterodactylClient):
           .optional()
           .describe("Wait for the download to finish before returning (default true)"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, url, directory = "/", filename, use_header, foreground = true }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/files/pull`, {

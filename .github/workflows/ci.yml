@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [22, 24]
 
     steps:
       - name: Checkout repository
@@ -44,3 +44,20 @@ jobs:
       - name: Production dependency security audit
         if: matrix.node-version == 22
         run: npm audit --omit=dev --audit-level=high
+
+      - name: Pack CLI for minimum Node.js runtime check
+        if: matrix.node-version == 22
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Setup Node.js 20 for runtime check
+        if: matrix.node-version == 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Install and smoke-check the packaged CLI on Node.js 20
+        if: matrix.node-version == 22
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/runtime-check" "$RUNNER_TEMP"/hostmybot-mcp-*.tgz
+          "$RUNNER_TEMP/runtime-check/node_modules/.bin/hostmybot-mcp" --help

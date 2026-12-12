@@ -127,7 +127,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
         page: z.number().int().min(1).optional().describe("Page number for pagination (default 1)"),
         per_page: z.number().int().min(1).max(100).optional().describe("Results per page (1-100)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ page, per_page }) => {
       const res = await client.request<PterodactylListResponse<ServerAttributes>>("GET", "/api/client", {
@@ -152,7 +157,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
           .optional()
           .describe("Include startup egg variables in response (default false to save tokens)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, include_variables }) => {
       const res = await client.request<{ attributes: ServerAttributes }>(
@@ -191,7 +201,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier (e.g. '00000000')"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => {
       const res = await client.request<ResourcesResponse>(
@@ -225,7 +240,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
         server_id: z.string().min(1).describe("Short server identifier"),
         signal: z.enum(["start", "stop", "restart", "kill"]).describe("Power signal to send"),
       },
-      annotations: { readOnlyHint: false, destructiveHint: true },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, signal }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/power`, {
@@ -243,7 +263,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
         server_id: z.string().min(1).describe("Short server identifier"),
         command: z.string().min(1).describe("Command string to execute in the server console"),
       },
-      annotations: { readOnlyHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, command }) => {
       await client.request("POST", `/api/client/servers/${encodeURIComponent(server_id)}/command`, {
@@ -260,7 +285,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
       inputSchema: {
         server_id: z.string().min(1).describe("Short server identifier"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id }) => client.getWebsocketCredentials(server_id)),
   );
@@ -291,7 +321,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
           .optional()
           .describe("Strip ANSI terminal color sequences to reduce token usage (default true)"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     withToolHandler(async ({ server_id, max_lines, timeout_ms, strip_ansi }) =>
       client.readConsoleLogs(server_id, {
@@ -312,7 +347,12 @@ export function registerServerTools(server: McpServer, client: PterodactylClient
         per_page: z.number().int().min(1).max(100).optional().describe("Entries per page"),
         event: z.string().optional().describe("Optional event filter (e.g. 'server:file.write')"),
       },
-      annotations: { readOnlyHint: true },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     withToolHandler(async ({ server_id, page, per_page, event }) => {
       const res = await client.request<PterodactylListResponse<ActivityLogAttributes>>(
