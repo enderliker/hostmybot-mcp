@@ -1,5 +1,5 @@
 # hostmybot-mcp
-
+[![M8ven Score](https://m8ven.ai/badge/mcp/enderliker-hostmybot-mcp-6q9cyk?v=bdb05bccd5ed0b8cb978459ef33f13c7)](https://m8ven.ai/mcp/enderliker-hostmybot-mcp-6q9cyk?s=readme)
 Model Context Protocol (MCP) server for the **HostMyBot / Pterodactyl Client API** (`/api/client`). Designed for AI coding agents (**Antigravity**, **Claude Code**, **Codex**, **Cursor**, and any `stdio` MCP client) with token-optimized responses and full coverage of server management, file uploads/downloads, backups, cron schedules, startup variables, and subusers.
 
 ## Features
